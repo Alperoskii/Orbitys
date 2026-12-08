@@ -701,7 +701,7 @@ function moveBotToward(id,target,dt){
  if(vx)p.f=vx<0?-1:1;
 }
 /* ---------- Bot beyni: algı, görev, sahte görev, kaçış, toplantı sohbeti, oy ---------- */
-const BOT_NAMES=['Kaya','Mila','Orion','Nova','Jax','Lena'],MCH=[],ACC=/verdächtig|stimme für|saboteur|schuld|şüpheli|oy veriyorum|sabotajc|impost|suçlu|katil|\bsus\b/i;
+const BOT_NAMES=['Kaya','Mila','Orion','Daniel','Jax','Lena'],MCH=[],ACC=/verdächtig|stimme für|saboteur|schuld|şüpheli|oy veriyorum|sabotajc|impost|suçlu|katil|\bsus\b/i;
 let BM={},lastBodyN=0;
 const pn=id=>G.P[id]?.n||'?',rmName=(x,y)=>TXT[lang].roomNames[nearestRoom(x,y)]||'?',bRnd=(a,b)=>a+Math.random()*(b-a),bPick=a=>a[Math.random()*a.length|0];
 const canSee=(a,b,r=S(480))=>{if(Math.hypot(a.x-b.x,a.y-b.y)>r)return 0;for(let i=1;i<8;i++){const x=a.x+(b.x-a.x)*i/8,y=a.y+(b.y-a.y)*i/8;if(!ok2(x,y)||crossesClosedDoor(a.x,a.y,x,y))return 0}return 1};

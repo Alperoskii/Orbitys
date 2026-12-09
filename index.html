@@ -91,6 +91,14 @@ button:disabled{opacity:.4}
 .reader-lights{display:flex;justify-content:center;gap:9px}.reader-lights i{width:11px;height:11px;border-radius:50%;background:#65d8a6;box-shadow:0 0 10px currentColor}.reader-slot{padding:17px;border:2px dashed #7a9cae;border-radius:9px;color:#a9d6e2;letter-spacing:2px;font-size:11px}.swipe-card{touch-action:none;min-width:190px;background:linear-gradient(135deg,#f0d37a,#b88b42);color:#1d2630}.asteroid-field{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:8px}.asteroid-target{height:68px;font-size:27px;background:radial-gradient(circle,#52718b,#17283a);color:#d4efff;border-radius:50%;border:2px solid #82aac0}.asteroid-target:disabled{opacity:.22}.task-counter{color:#9be8df;font-size:13px}.sample-orb{margin:auto;width:74px;height:74px;border:4px solid #71d9e8;border-radius:50%;display:grid;place-items:center;font-size:40px;color:#baf7ff;box-shadow:0 0 24px #65d9e855;animation:samplePulse 1.4s infinite}.scan-track{height:12px;border-radius:9px;background:#07111d;overflow:hidden}.scan-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#4bd2c5,#b5ed8b)}.valve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.valve-control{display:grid;gap:6px;min-width:0;padding:10px 5px;background:linear-gradient(145deg,#29475b,#14283d);color:#dff7ff}.valve-control b{font-size:33px;color:#8de7df;transition:transform .16s}.valve-control small{font-size:10px}.power-rows,.balance-rows{display:grid;gap:12px}.power-row{display:grid;grid-template-columns:1fr 2fr 40px;align-items:center;gap:8px;font-size:12px;color:#b9d8e5}.power-row input,.balance-row input{width:100%;padding:0;accent-color:#66decc}.cargo-items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cargo-chip{min-height:54px;background:#1e3c53;color:#dff7ff;border:1px solid #63869b}.cargo-bin{min-height:64px;background:linear-gradient(145deg,#28536b,#142b41);color:#e4faff}.relay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.relay-grid button{min-height:58px;background:radial-gradient(circle,#3b7793,#14283c);color:#dffcff;font-size:21px}.relay-grid button.hit{background:linear-gradient(135deg,#4fd3b3,#2b7c79);color:#062322}.balance-row{display:grid;grid-template-columns:90px 1fr 36px;align-items:center;gap:8px;font-size:12px}.balance-result{padding:10px;border-radius:9px;background:#071522;color:#9be8df;font-weight:900}.ach-grid{width:min(760px,94vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;max-height:62vh;overflow:auto}.ach-card,.guide-card{padding:13px;border-radius:13px;border:1px solid #3b5d73;background:linear-gradient(145deg,#162f44,#0b1a2a);text-align:left;display:grid;gap:6px}.ach-card.unlocked{border-color:#62d6a4;box-shadow:inset 0 0 20px #62d6a411}.ach-card b,.guide-card b{color:#e3f8ff}.ach-card small,.guide-card p{color:#9ebdce;line-height:1.4}.ach-track{height:6px;background:#06111d;border-radius:8px;overflow:hidden}.ach-track i{display:block;height:100%;background:linear-gradient(90deg,#4acbb6,#d5d879)}#ach-summary{color:#9fe9dc}#ach-list{width:min(760px,94vw)}#guide-content{width:min(690px,94vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;text-align:left}.guide-card p{font-size:13px;font-weight:500;color:#bfd3df}@keyframes samplePulse{50%{transform:scale(1.07);box-shadow:0 0 32px #65d9e888}}
 .meeting-prompt{grid-column:1/-1;color:#a9cbd8;font-size:14px;padding:14px}.meeting-phase{font-size:11px;letter-spacing:1.2px;color:#9be8df}
 @media(max-width:500px){.power-row{grid-template-columns:70px 1fr 34px}.valve-grid{gap:4px}.valve-control{font-size:10px}.cargo-chip,.cargo-bin{min-height:48px;padding:7px}.relay-grid button{min-height:48px}}
+#map-layout{display:block;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#16364b,#081625 75%);padding:0}
+.map-corridors{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.map-corridors line{stroke:#4d8195;stroke-width:115;stroke-linecap:round;opacity:.42}
+.map-room{position:absolute;z-index:1;min-width:0;min-height:0;gap:2px;padding:3px;border-radius:7px;background:linear-gradient(145deg,#23465b,#10293d);font-size:clamp(6px,.85vw,10px)}
+.map-room b{max-width:100%;font-size:clamp(6px,.9vw,10px);line-height:1.05;text-align:center;overflow-wrap:anywhere}
+.map-room small{font-size:clamp(5px,.65vw,8px);line-height:1}
+.map-room .map-dots{gap:2px;max-width:100%;flex-wrap:wrap;justify-content:center}
+.map-dot{width:5px;height:5px}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
@@ -101,7 +109,7 @@ button:disabled{opacity:.4}
 <div id="menu" class="ov"><h1 id="game-title"></h1><p id="tagline"></p><input id="nm" maxlength="10"><div id="avatar-customizer"><div class="custom-title" id="custom-title">ASTRONAUT SETUP</div><div class="custom-row"><label id="custom-color-label" for="pick-color">Suit color</label><select id="pick-color"><option value="0">Coral Red</option><option value="1">Glacier Blue</option><option value="2">Mint Green</option><option value="3">Violet</option><option value="4">Solar Gold</option><option value="5">Ice Cyan</option><option value="6">Rose</option><option value="7">Pearl</option><option value="8">Nebula</option><option value="9">Sand</option><option value="10">Crimson</option><option value="11">Forest</option><option value="12">Orange</option><option value="13">Navy</option><option value="14">Lime</option><option value="15">Blush</option><option value="16">Teal</option><option value="17">Yellow</option><option value="18">Slate</option><option value="19">Sienna</option></select></div><div class="custom-row"><label id="custom-hat-label" for="pick-hat">Headgear</label><select id="pick-hat"><option value="none">None</option><option value="cap">Pilot cap</option><option value="antenna">Signal antenna</option><option value="crown">Crown</option><option value="leaf">Leaf sprout</option><option value="halo">Holo halo</option><option value="flower">Flower crown</option><option value="horns">Comet horns</option><option value="star">Star badge</option><option value="cat">Cat ears</option><option value="headphones">Headphones</option><option value="chef">Chef hat</option><option value="beanie">Station beanie</option></select></div><label class="pet-row"><input type="checkbox" id="pick-pet"><span id="custom-pet-label">Companion drone</span></label></div><button id="mk"></button>
 <p id="controls" style="font-weight:400;opacity:.7;max-width:360px"></p></div>
 <div id="hub" class="ov h"><h1 id="hub-title"></h1><p id="hub-info"></p><p id="profile-pill" class="profile-pill"></p><div id="hub-player" class="pl"></div><button id="cr"></button><div class="row"><input id="cd" maxlength="4" style="width:190px;text-transform:uppercase"><button id="jn" class="s"></button></div><p id="er"></p><button id="edit-name" class="s"></button><div class="row"><button id="open-shop">✦ CREW COLLECTION</button><button id="open-achievements" class="s">🏆 ACHIEVEMENTS</button><button id="open-guide" class="s">HOW TO PLAY</button></div><button id="music-toggle" class="s">♫ MUSIC: ON</button></div>
-<div id="lob" class="ov room-panel h"><h1 id="lc"></h1><p id="lobby-info"></p><div id="ll"></div><div id="lobby-settings"><label>Impostors<select id="set-impostors"><option value="auto">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label><label>Tasks / crew<select id="set-tasks"><option value="3">3 tasks</option><option value="4">4 tasks</option><option value="5">5 tasks</option><option value="6">6 tasks</option></select></label><label>Discussion<select id="set-discussion"><option value="30">30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select></label><label>Voting<select id="set-voting"><option value="30">30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select></label><label>Kill cooldown<select id="set-killcooldown"><option value="15000">15 sec</option><option value="25000">25 sec</option><option value="35000">35 sec</option></select></label><label>Move speed<select id="set-speed"><option value="1">Normal</option><option value="1.15">Fast</option><option value="1.3">Very fast</option></select></label><label>Reveal role<select id="set-confirm"><option value="true">Yes</option><option value="false">No</option></select></label></div><button id="add-bot" class="s"></button><button id="cp" class="s"></button><button id="st"></button></div>
+<div id="lob" class="ov room-panel h"><h1 id="lc"></h1><p id="lobby-info"></p><div id="ll"></div><div id="lobby-settings"><label>Impostors<select id="set-impostors"><option value="auto">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label><label>Tasks / crew<select id="set-tasks"><option value="3">3 tasks</option><option value="4">4 tasks</option><option value="5">5 tasks</option><option value="6">6 tasks</option></select></label><label>Discussion<select id="set-discussion"><option value="15">15 sec</option><option value="30">30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select></label><label>Voting<select id="set-voting"><option value="30">30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></label><label>Kill cooldown<select id="set-killcooldown"><option value="15000">15 sec</option><option value="25000">25 sec</option><option value="35000">35 sec</option></select></label><label>Move speed<select id="set-speed"><option value="1">Normal</option><option value="1.15">Fast</option><option value="1.3">Very fast</option></select></label><label>Reveal role<select id="set-confirm"><option value="true">Yes</option><option value="false">No</option></select></label></div><button id="add-bot" class="s"></button><button id="cp" class="s"></button><button id="st"></button></div>
 <div id="mt" class="ov h"><h2 id="mh"></h2><div id="meeting-lineup"></div><div id="meeting-status" class="meeting-status"></div><div id="mv"></div><div id="chat"></div><div class="row"><input id="ci" maxlength="60"><button id="cs" class="s"></button></div><button id="sk" class="s"></button></div>
 <div id="en" class="ov h"><h1 id="et"></h1><div id="ed"></div><div id="profile-reward" class="profile-reward"></div><button id="bl"></button></div>
 <div id="task-ui" class="ov h"><h2 id="task-title"></h2><p id="task-question"></p><div id="task-board"></div><div id="task-options"></div><p id="task-message"></p><button id="task-close" class="s"></button></div>
@@ -263,7 +271,7 @@ const BOT_STATE={},NAV=ROOMS.map((_,i)=>roomCenter(i));
 let cameraOpen=false,cameraIndex=0,lastCameraDraw=0;
 const CAMERA_ROOMS=[7,5,6,15,13,8],CAMERA_POS=[S(ROOM_BASE[9][0]+ROOM_BASE[9][2]/2),S(ROOM_BASE[9][1]+ROOM_BASE[9][3]/2)];
 let taskExtra={},taskHoldStart=0,taskHoldTimer=0,taskPointerStart=null,relayTimer=0,ENGVentCount={},musicEnabled=localStorage.getItem('orbitys_music')!=='0',musicTimer=0,musicStep=0;
-let peer,conns={},isH=0,myId,code,conn,nick='',G={ph:'lobby',P:{},B:[],doors:{},alarm:null,comms:0,td:0,tt:0,tp:0,mt:null,win:null,settings:{impostors:'auto',taskCount:4,discussion:45,voting:45,killCooldown:25000,speed:1,confirmEject:true}},me={x:STAGE[0],y:STAGE[1],f:1},role='crew',impType='basic',special='basic',specialUsed=false,myTasks=[],done=new Set(),imps=[],V={},keys={},ptr=null,lastTp=-1,prog=0,R={},IR={},SR={},SRUsed=new Set(),TS={},DN={},killAt={},used=new Set(),VT={},abilityAt={},sabAt=0,doorAt=0,lastK=0,tg=null,ag=null,use=0,edge=0,lp='',wasA=1,lastS=0,last=0,tmr,peerTimer,connTimer,activeTask=-1,puzzleTarget=0,puzzleOptions=[],taskSequence=[],taskSequenceProgress=0,taskSequenceVisible=true,sequenceTimer,wireMap=[],wired=new Set(),selectedWire=-1,dialTarget=0,lastBotUpdate=0,ventMoveCursor={};
+let peer,conns={},isH=0,myId,code,conn,nick='',G={ph:'lobby',P:{},B:[],doors:{},alarm:null,comms:0,td:0,tt:0,tp:0,mt:null,win:null,settings:{impostors:'auto',taskCount:4,discussion:30,voting:45,killCooldown:25000,speed:1,confirmEject:true}},me={x:STAGE[0],y:STAGE[1],f:1},role='crew',impType='basic',special='basic',specialUsed=false,myTasks=[],done=new Set(),imps=[],V={},keys={},ptr=null,lastTp=-1,prog=0,R={},IR={},SR={},SRUsed=new Set(),TS={},DN={},killAt={},used=new Set(),VT={},abilityAt={},sabAt=0,doorAt=0,lastK=0,tg=null,ag=null,use=0,edge=0,lp='',wasA=1,lastS=0,last=0,tmr,peerTimer,connTimer,activeTask=-1,puzzleTarget=0,puzzleOptions=[],taskSequence=[],taskSequenceProgress=0,taskSequenceVisible=true,sequenceTimer,wireMap=[],wired=new Set(),selectedWire=-1,dialTarget=0,lastBotUpdate=0,ventMoveCursor={};
 const show=id=>['menu','hub','lob','mt','en','task-ui','security-ui','map-ui','shop-ui','ach-ui','guide-ui','vitals-ui','admin-ui'].forEach(k=>$(k).classList.toggle('h',k!=id));
 const setH=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h;return 1}};
 let lang='de';
@@ -469,7 +477,7 @@ function bc(){
 function onS(s){
  const oldPoison=G.P[myId]?.toxin;
  const P={};for(const i in s.P){const a=s.P[i];P[i]={n:a[0],c:a[1],x:a[2],y:a[3],f:a[4],a:a[5],disguise:a[6],toxin:a[7],vent:a[8]??null,h:a[9]||'none',pet:!!a[10],ventUsed:a[11]||0}}
- G={ph:s.ph,P,B:s.B,doors:s.doors||{},alarm:s.alarm||null,comms:s.comms||0,settings:s.settings||G.settings||{impostors:'auto',taskCount:4,discussion:45,voting:45,killCooldown:25000,speed:1,confirmEject:true},td:s.td,tt:s.tt,mt:s.mt,win:s.win,tp:s.tp,lt:s.lt};if(s.roles)R=s.roles;if(s.specials)SR=s.specials;if(s.impTypes)IR=s.impTypes;
+ G={ph:s.ph,P,B:s.B,doors:s.doors||{},alarm:s.alarm||null,comms:s.comms||0,settings:s.settings||G.settings||{impostors:'auto',taskCount:4,discussion:30,voting:45,killCooldown:25000,speed:1,confirmEject:true},td:s.td,tt:s.tt,mt:s.mt,win:s.win,tp:s.tp,lt:s.lt};if(s.roles)R=s.roles;if(s.specials)SR=s.specials;if(s.impTypes)IR=s.impTypes;
  if(P[myId]&&crossesClosedDoor(P[myId].x,P[myId].y,me.x,me.y)){me.x=P[myId].x;me.y=P[myId].y}
  if(P[myId]?.toxin&&!oldPoison&&P[myId].a){toast(L('poisonWarning'),3500);beep(190,.5,'sawtooth')}
  sync();
@@ -635,7 +643,7 @@ function addBot(){
  if(ids.length>=MAX_PLAYERS||bots>=MAX_BOTS){toast(L('botsFull'));return}
  const id=BOT_PREFIX+Math.random().toString(36).slice(2,9),usedColors=new Set(Object.values(G.P).map(p=>p.c));
  let color=1;while(usedColors.has(color)&&color<COL.length-1)color++;
- const seat=bots+1,name=(()=>{let n=1;while(Object.values(G.P).some(q=>q.n=='Dummy '+n))n++;return 'Dummy '+n})();
+ const seat=bots+1,name=BOT_NAMES.find(n=>!Object.values(G.P).some(q=>q.n===n))||'Crew '+seat;
  G.P[id]={n:name,c:color,h:['cap','antenna','leaf'][seat%3],pet:false,x:lobbySpot(seat)[0],y:lobbySpot(seat)[1],f:1,a:1};
  const personality=Math.random();
 BOT_STATE[id]={
@@ -697,84 +705,95 @@ function moveBotToward(id,target,dt){
 }
 /* ---------- Bot beyni: algı, görev, sahte görev, kaçış, toplantı sohbeti, oy ---------- */
 const BOT_NAMES=['Kaya','Mila','Orion','Nova','Jax','Lena','Atlas','Zara','Finn','Iris','Rex','Luna','Odin','Maya','Cem','Defne','Arda','Ela','Kerem'],MCH=[],ACC=/verdächtig|stimme für|saboteur|schuld|şüpheli|oy veriyorum|sabotajc|impost|suçlu|katil|\bsus\b/i;
-let BM={},lastBodyN=0;
+let BM={},lastBodyN=0,botChatNext=0;
 const human=m=>{if(Math.random()<.5)m=m.replace(/[.!]$/,'');if(Math.random()<.3)m=m[0].toLowerCase()+m.slice(1);return m};
 const mentions=(t,q)=>{const n=pn(q).toLowerCase(),s=t.toLowerCase();let i=s.indexOf(n);while(i>=0){if(!/[\p{L}\p{N}]/u.test(s[i+n.length]||' '))return 1;i=s.indexOf(n,i+1)}return 0};
 const pn=id=>G.P[id]?.n||'?',rmName=(x,y)=>TXT[lang].roomNames[nearestRoom(x,y)]||'?',bRnd=(a,b)=>a+Math.random()*(b-a),bPick=a=>a[Math.random()*a.length|0];
 const canSee=(a,b,r=S(480))=>{if(Math.hypot(a.x-b.x,a.y-b.y)>r)return 0;for(let i=1;i<8;i++){const x=a.x+(b.x-a.x)*i/8,y=a.y+(b.y-a.y)*i/8;if(!ok2(x,y)||crossesClosedDoor(a.x,a.y,x,y))return 0}return 1};
 const BL={de:{found:(v,r)=>`Ich habe ${v} tot in ${r} gefunden!`,emerg:()=>'Ich habe die Sitzung einberufen – hier stimmt etwas nicht.',ask:r=>r?'Wo genau lag die Leiche? Wer war in der Nähe?':'Warum wurde die Sitzung einberufen?',alibi:r=>`Ich war in ${r} und habe meine Aufgabe gemacht.`,seen:(n,r)=>`Ich habe ${n} zuletzt in ${r} gesehen.`,sus:n=>`${n} ist verdächtig. Ich habe ${n} nahe der Leiche gesehen.`,susNo:n=>`Ich finde ${n} verdächtig, das Verhalten passt nicht.`,none:()=>'Ich habe nichts Auffälliges gesehen. Ohne Beweise sollten wir niemanden rauswerfen.',vote:n=>`Ich stimme für ${n}.`,skip:()=>'Ich überspringe, zu wenig Beweise.',defend:(w,r)=>`${w}, das ist falsch! Ich war in ${r}.`,doubt:(a,n)=>`${a}, hast du Beweise gegen ${n}?`,agree:n=>`Stimmt, ${n} wirkte auch auf mich seltsam.`},
 tr:{found:(v,r)=>`${r} bölümünde bir ceset buldum! (${v})`,emerg:()=>'Toplantıyı ben çağırdım, bir şeyler ters gidiyor.',ask:r=>r?'Ceset tam olarak nerede? Yakında kim vardı?':'Toplantıyı neden çağırdınız?',alibi:r=>`${r} bölümündeydim, görevimi yapıyordum.`,seen:(n,r)=>`En son ${r} bölümünde ${n} adlı kişiyi gördüm.`,sus:n=>`${n} şüpheli. Cesedin yakınında onu gördüm.`,susNo:n=>`${n} bana şüpheli geldi, davranışı uymuyor.`,none:()=>'Şüpheli bir şey görmedim. Kanıt olmadan kimseyi atmayalım.',vote:n=>`${n} için oy veriyorum.`,skip:()=>'Pas geçiyorum, kanıt yetersiz.',defend:(w,r)=>`${w}, bu yanlış! Ben ${r} bölümündeydim.`,doubt:(a,n)=>`${a}, ${n} aleyhine kanıtın var mı?`,agree:n=>`Doğru, ${n} bana da tuhaf geldi.`}};
+
+// Bot meeting intelligence: evidence-based statements and votes.
+function pickVote(id,b){
+ const alive=Object.keys(G.P).filter(q=>G.P[q]?.a&&q!==id);
+ const candidates=alive.filter(q=>q!==id&&(R[id]!=='imp'||R[q]!=='imp'));
+ if(!candidates.length)return 'skip';
+ const scores=Object.fromEntries(candidates.map(q=>[q,(b.sus?.[q]||0)]));
+ for(const [speaker,message] of MCH){
+  if(speaker===id)continue;
+  const text=String(message||'').toLowerCase();
+  if(!ACC.test(text))continue;
+  for(const q of candidates)if(mentions(text,q))scores[q]+=2.2;
+ }
+ const ranked=candidates.sort((a,c)=>(scores[c]+Math.random()*.65)-(scores[a]+Math.random()*.65));
+ const best=ranked[0],score=scores[best]||0;
+ if(score<1.8&&Math.random()<.78)return 'skip';
+ return best;
+}
+function stepLine(id,b,p){
+ const T=BL[lang]||BL.de,imp=R[id]==='imp';
+ const alive=Object.keys(G.P).filter(q=>G.P[q]?.a&&q!==id);
+ const now=Date.now();
+ const evidence=Object.entries(b.seen||{}).filter(([q,v])=>G.P[q]?.a&&q!==id&&now-v.t<90000).sort((a,c)=>c[1].t-a[1].t)[0];
+ const lastTask=b.lastTaskRoom||rmName(p.x,p.y);
+ if(b.step===0){
+  if(BM.by===id)return BM.room?T.found(BM.vic,BM.room):T.emerg();
+  if(BM.kind==='reportMeeting'&&BM.room&&Math.random()<.45)return T.ask(BM.room);
+  if(evidence&&Math.random()<.5)return T.seen(pn(evidence[0]),rmName(evidence[1].x,evidence[1].y));
+  return T.ask(BM.room);
+ }
+ if(b.step===1){
+  if(imp){
+   const target=alive.filter(q=>R[q]!=='imp').sort((a,c)=>(b.sus?.[c]||0)-(b.sus?.[a]||0))[0];
+   if(target&&Math.random()<.65)return T.susNo(pn(target));
+  }
+  if(evidence)return T.seen(pn(evidence[0]),rmName(evidence[1].x,evidence[1].y));
+  return T.alibi(lastTask);
+ }
+ const target=pickVote(id,b);b.plan=target;
+ return target==='skip'?T.none():T.susNo(pn(target));
+}
 function botReset(){Object.values(BOT_STATE).forEach(b=>{b.found=null;b.work=null;b.flee=null;b.seen={};b.fake=null;b.wander=null;b.pause=0})}
 function botMeetInit(by,kind){
  const bi=G.B[G.B.length-1],now=Date.now();
- MCH.length=0;
+ MCH.length=0;botChatNext=now+bRnd(900,1600);
  BM={by,kind,room:bi?rmName(bi[1],bi[2]):null,vic:bi?pn(bi[0]):null};
-
  Object.values(BOT_STATE).forEach(b=>{
-  b.read=0;
-  b.step=0;
-  b.replies=0;
-  b.reply=null;
-  b.plan=null;
-  b.al=0;
-  b.altRoom=null;
-  b.voted=false;
-
-  // Different meeting personalities
-  b.meetingSilent=Math.random()<.12;
-  b.maxLines=b.meetingSilent?0:(b.talkChance>.75?2:1);
-  b.talkAt=now+bRnd(5000,18000);
-  b.vAt=now+bRnd(25000,43000);
-  b.sus=b.sus||{};
+  b.read=0;b.step=0;b.replies=0;b.reply=null;b.plan=null;b.al=0;
+  b.altRoom=null;b.voted=false;
+  b.meetingSilent=Math.random()<.12||(b.talkChance<.3&&Math.random()<.35);
+  b.maxLines=b.meetingSilent?0:(b.talkChance>.8?2:1);
+  b.talkAt=now+bRnd(3500,14000);
+  b.vAt=0;b.sus=b.sus||{};
  });
 }
-
 function botMeet(id,b,p,now){
- const T=BL[lang]||BL.de;
- const say=m=>onMsg(id,{t:'chat',m});
-
- // Some players stay completely silent.
+ const T=BL[lang]||BL.de,say=m=>{if(now<botChatNext)return false;botChatNext=now+bRnd(1500,2600);onMsg(id,{t:'chat',m});return true};
  if(b.meetingSilent)return;
-
  while(b.read<MCH.length){
-  const [s,t]=MCH[b.read++];
-  if(s==id)continue;
-
-  const ms=Object.keys(G.P).filter(q=>
-   G.P[q].a&&q!=s&&t.toLowerCase().includes(pn(q).toLowerCase())
-  );
-
-  if(!ACC.test(t)||!ms.length)continue;
-
-  const q=ms[0];
-
-  if(q==id){
-   b.sus[s]=(b.sus[s]||0)+1;
-   if(!b.reply&&b.replies<1&&Math.random()<.25)
-    b.reply={at:now+bRnd(4000,9000),k:'def',a:s};
-  }else if(!R[q]||R[q]!='imp'){
-   if(R[id]!='imp')b.sus[q]=(b.sus[q]||0)+.8;
-   if(!b.reply&&b.replies<1&&Math.random()<.12)
-    b.reply={at:now+bRnd(5000,10000),k:'doubt',a:s,q};
+  const [speaker,message]=MCH[b.read++];
+  if(speaker===id)continue;
+  const text=String(message||'');
+  if(!ACC.test(text))continue;
+  const accused=Object.keys(G.P).find(q=>q!==speaker&&G.P[q]?.a&&mentions(text,q));
+  if(!accused)continue;
+  if(accused===id){
+   b.sus[speaker]=(b.sus[speaker]||0)+1.2;
+   if(!b.reply&&b.replies<1&&Math.random()<.28)b.reply={at:now+bRnd(2500,6500),k:'def',a:speaker};
+  }else{
+   if(R[id]!=='imp')b.sus[accused]=(b.sus[accused]||0)+1.1;
+   if(!b.reply&&b.replies<1&&Math.random()<.10)b.reply={at:now+bRnd(3500,7500),k:'doubt',a:speaker,q:accused};
   }
  }
-
  if(b.reply&&now>b.reply.at){
-  const r=b.reply;
-  b.reply=null;
-  b.replies++;
-
-  say(r.k=='def'
-   ?T.defend(pn(r.a),b.altRoom||rmName(p.x,p.y))
-   :T.doubt(pn(r.a),pn(r.q))
-  );
+  const r=b.reply;b.reply=null;b.replies++;
+  say(r.k==='def'?T.defend(pn(r.a),b.lastTaskRoom||rmName(p.x,p.y)):T.doubt(pn(r.a),pn(r.q)));
   return;
  }
-
  if(now>b.talkAt&&b.step<b.maxLines){
-  b.talkAt=now+bRnd(12000,22000);
-  say(stepLine(id,b,p));
-  b.step++;
+  if(now<botChatNext){b.talkAt=botChatNext+bRnd(300,900);return}
+  b.talkAt=now+bRnd(10000,18000);
+  if(say(stepLine(id,b,p)))b.step++;
  }
 }
 function runBots(){
@@ -792,7 +811,7 @@ function runBots(){
   if(G.ph=='meet'&&G.mt?.ph=='talk'){if(p.a)botMeet(id,bot,p,now);continue}
  if(G.ph=='meet'&&G.mt?.ph==='vote'){
  if(p.a&&!G.mt.v[id]){
-  bot.vAt=bot.vAt||now+bRnd(1500,5000);
+  if(!bot.vAt)bot.vAt=now+bRnd(1200,4200);
   if(now>=bot.vAt){
    bot.voted=true;
    onMsg(id,{t:'vote',v:bot.plan||pickVote(id,bot)});
@@ -807,7 +826,7 @@ if(bot.afkUntil>now)continue;
 if(now>(bot.nextAfkCheck||0)){
  bot.nextAfkCheck=now+bRnd(45000,90000);
 
- const chance=bot.afkTrait?.38:.10;
+ const chance=bot.afkTrait ? 0.38 : 0.10;
 
  if(Math.random()<chance){
   bot.afkUntil=now+bRnd(12000,40000);
@@ -868,7 +887,7 @@ if(now>(bot.nextAfkCheck||0)){
 setInterval(()=>{
  if(!isH)return;
  if(G.ph=='play')tickSabotageEffects();
- if(G.ph=='meet'){const m=G.mt;m.t-=.09;if(m.t<=0){if(m.ph=='talk'){m.ph='vote';m.t=Math.max(15,+G.settings.voting||30);Object.values(BOT_STATE).forEach(b=>{b.vAt=Date.now()+bRnd(900,3200);b.voted=false});bc()}else if(m.ph=='vote')res();else{chk();if(G.ph=='meet')resume()}}}
+ if(G.ph=='meet'){const m=G.mt;m.t-=.09;if(m.t<=0){if(m.ph=='talk'){m.ph='vote';m.t=Math.max(15,+G.settings.voting||30);Object.values(BOT_STATE).forEach(b=>{b.vAt=Date.now()+bRnd(1200,4200);b.voted=false});bc()}else if(m.ph=='vote')res();else{chk();if(G.ph=='meet')resume()}}}
  if(G.ph=='play'||G.ph=='lobby'||G.ph=='meet')runBots();
  bc();
 },90);
@@ -898,8 +917,8 @@ function sync(){
  const ids=Object.keys(G.P);
  if(lp=='lobby'){
   $('lc').textContent=L('stationCode',{code});
-  const opts=G.settings||{};[['set-impostors','impostors','auto'],['set-tasks','taskCount',4],['set-discussion','discussion',45],['set-voting','voting',45],['set-killcooldown','killCooldown',25000],['set-speed','speed',1],['set-confirm','confirmEject',true]].forEach(([id,key,def])=>{const el=$(id);if(el&&document.activeElement!==el)el.value=String(opts[key]??def);if(el)el.disabled=!isH});
-  setH($('ll'),ids.map(i=>`<div class="pl"><span><i class="dot" style="background:${COL[G.P[i].c]}"></i> ${esc(G.P[i].n)}${i.startsWith(BOT_PREFIX)?` <small>${L('botTag')}</small>`:''}</span></div>`).join(''));
+  const opts=G.settings||{};[['set-impostors','impostors','auto'],['set-tasks','taskCount',4],['set-discussion','discussion',30],['set-voting','voting',45],['set-killcooldown','killCooldown',25000],['set-speed','speed',1],['set-confirm','confirmEject',true]].forEach(([id,key,def])=>{const el=$(id);if(el&&document.activeElement!==el)el.value=String(opts[key]??def);if(el)el.disabled=!isH});
+  setH($('ll'),ids.map(i=>`<div class="pl"><span><i class="dot" style="background:${COL[G.P[i].c]}"></i> ${esc(G.P[i].n)}</span></div>`).join(''));
   $('st').classList.toggle('h',!isH);$('st').disabled=ids.length<3;
   $('add-bot').classList.toggle('h',!isH);$('add-bot').disabled=ids.length>=MAX_PLAYERS||ids.filter(i=>i.startsWith(BOT_PREFIX)).length>=MAX_BOTS;
  }
@@ -939,8 +958,8 @@ $('st').onclick=start;
 function updateLobbySetting(key,value){if(!isH||G.ph!=='lobby')return;G.settings=G.settings||{};G.settings[key]=value;bc()}
 $('set-impostors').onchange=()=>updateLobbySetting('impostors',$('set-impostors').value);
 $('set-tasks').onchange=()=>updateLobbySetting('taskCount',Math.max(3,Math.min(6,+$('set-tasks').value||4)));
-$('set-discussion').onchange=()=>updateLobbySetting('discussion',Math.max(20,Math.min(60,+$('set-discussion').value||45)));
-$('set-voting').onchange=()=>updateLobbySetting('voting',Math.max(20,Math.min(60,+$('set-voting').value||45)));
+$('set-discussion').onchange=()=>updateLobbySetting('discussion',Math.max(15,Math.min(60,+$('set-discussion').value||30)));
+$('set-voting').onchange=()=>updateLobbySetting('voting',Math.max(15,Math.min(90,+$('set-voting').value||45)));
 $('set-killcooldown').onchange=()=>updateLobbySetting('killCooldown',Math.max(15000,Math.min(35000,+$('set-killcooldown').value||25000)));
 $('set-speed').onchange=()=>updateLobbySetting('speed',Math.max(1,Math.min(1.3,+$('set-speed').value||1)));
 $('set-confirm').onchange=()=>updateLobbySetting('confirmEject',$('set-confirm').value==='true');
@@ -985,8 +1004,14 @@ function openGuide(){
 $('open-achievements').onclick=openAchievements;$('close-achievements').onclick=()=>show('hub');$('open-guide').onclick=openGuide;$('close-guide').onclick=()=>show('hub');
 
 function renderMapOverlay(){
- const people=Object.entries(G.P).filter(([id,p])=>p.vent==null);const tasks=role==='imp'?[]:myTasks.filter(k=>!done.has(k));
- $('map-layout').innerHTML=ROOM_BASE.map(([x,y,w,h,i])=>{const inRoom=people.filter(([id,p])=>p.x>=S(x)&&p.x<=S(x+w)&&p.y>=S(y)&&p.y<=S(y+h));const hasTask=tasks.some(k=>nearestRoom(TK[k][0],TK[k][1])===i);return `<div class="map-room${hasTask?' active':''}"><b>${esc(TXT[lang].roomNames[i])}</b><small>${hasTask?'TASK / '+tasks.filter(k=>nearestRoom(TK[k][0],TK[k][1])===i).length:'SECTOR '+String(i+1).padStart(2,'0')}</small><div class="map-dots">${inRoom.map(([id,p])=>`<i class="map-dot" style="background:${id===myId?'#fff':COL[p.c]}" title="${esc(p.n)}"></i>`).join('')}</div></div>`}).join('');
+ const people=Object.entries(G.P).filter(([id,p])=>p.vent==null),tasks=role==='imp'?[]:myTasks.filter(k=>!done.has(k));
+ const corridors=EDGE_DEFS.map(d=>edgeLegs(d).legs.map(([x1,y1,x2,y2])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`).join('')).join('');
+ const rooms=ROOM_BASE.map(([x,y,w,h,i])=>{
+  const inRoom=people.filter(([id,p])=>p.x>=S(x)&&p.x<=S(x+w)&&p.y>=S(y)&&p.y<=S(y+h));
+  const roomTasks=tasks.filter(k=>nearestRoom(TK[k][0],TK[k][1])===i),hasTask=roomTasks.length>0;
+  return `<div class="map-room${hasTask?' active':''}" style="left:${x/3800*100}%;top:${y/2200*100}%;width:${w/3800*100}%;height:${h/2200*100}%"><b>${esc(TXT[lang].roomNames[i])}</b><small>${hasTask?'TASK · '+roomTasks.length:'SECTOR '+String(i+1).padStart(2,'0')}</small><div class="map-dots">${inRoom.map(([id,p])=>`<i class="map-dot" style="background:${id===myId?'#fff':COL[p.c]}" title="${esc(p.n)}"></i>`).join('')}</div></div>`;
+ }).join('');
+ $('map-layout').innerHTML=`<svg class="map-corridors" viewBox="0 0 3800 2200" preserveAspectRatio="none" aria-hidden="true">${corridors}</svg>${rooms}`;
 }
 function openMap(){if(activeTask>=0||(G.ph!=='play'&&G.ph!=='lobby'))return;renderMapOverlay();show('map-ui')}
 function closeMap(){if(G.ph==='play'){show('none');}else show(G.ph==='lobby'?'lob':'hub')}
@@ -1142,7 +1167,7 @@ function renderSecurity(){
  const marks=(G.lt||G.comms)?'<div class="cam-no-signal">'+(G.comms?'COMMS LOST':'SIGNAL LOST')+'</div>':people.map(([id,p])=>{
   const x=Math.max(5,Math.min(95,((p.x/MAP_SCALE-r[0])/r[2])*100));
   const y=Math.max(12,Math.min(82,((p.y/MAP_SCALE-r[1])/r[3])*100));
-  return `<div class="cam-entity" style="left:${x}%;top:${y}%"><span class="cam-dot" style="background:${COL[p.c]}"></span><span>${esc(p.n)}${id.startsWith(BOT_PREFIX)?' · BOT':''}</span></div>`
+  return `<div class="cam-entity" style="left:${x}%;top:${y}%"><span class="cam-dot" style="background:${COL[p.c]}"></span><span>${esc(p.n)}</span></div>`
  }).join('');
  $('security-feed').innerHTML=`<div class="cam-title">FEED ${String(cameraIndex+1).padStart(2,'0')} · ${esc(room)} · LIVE</div>${marks||'<div class="cam-no-signal">NO MOVEMENT DETECTED</div>'}`;
  $('security-caption').textContent=G.comms?(lang==='tr'?'UYARI: İletişim sabotajı etkin':'WARNING: Communications offline'):G.alarm?(lang==='tr'?'UYARI: İstasyon sabotajı etkin':'WARNING: Station sabotage active'):(lang==='tr'?'Canlı istasyon gözetimi · Yalnızca mürettebat':'Live station surveillance · Crew only');
@@ -1160,7 +1185,7 @@ function renderVitals(){
  const alive=people.filter(([,p])=>p.a).length,dead=people.length-alive;
  $('vitals-title').textContent=TXT[lang].vitals;
  setH($('vitals-summary'),G.comms?'<span class="terminal-chip">'+(lang==='tr'?'SİNYAL KESİLDİ':'SIGNAL LOST')+'</span>':`<span class="terminal-chip"><b>${alive}</b>${lang==='tr'?'HAYATTA':'ALIVE'}</span><span class="terminal-chip"><b>${dead}</b>${lang==='tr'?'ELENDİ':'OUT'}</span><span class="terminal-chip"><b>${people.length}</b>${lang==='tr'?'TOPLAM':'TOTAL'}</span>`);
- const roster=people.map(([id,p])=>`<div class="vital-card"><i class="vital-suit" style="background:${COL[p.c]}"></i><span class="vital-name" title="${esc(p.n)}">${esc(p.n)}${id.startsWith(BOT_PREFIX)?' · BOT':''}</span><b class="vital-state${p.a?'':' out'}">${p.a?TXT[lang].alive:TXT[lang].out}</b></div>`).join('');setH($('vitals-list'),G.comms?'<div class="terminal-chip">'+(lang==='tr'?'SİNYAL KESİLDİ':'SIGNAL LOST')+'</div>':roster);
+ const roster=people.map(([id,p])=>`<div class="vital-card"><i class="vital-suit" style="background:${COL[p.c]}"></i><span class="vital-name" title="${esc(p.n)}">${esc(p.n)}</span><b class="vital-state${p.a?'':' out'}">${p.a?TXT[lang].alive:TXT[lang].out}</b></div>`).join('');setH($('vitals-list'),G.comms?'<div class="terminal-chip">'+(lang==='tr'?'SİNYAL KESİLDİ':'SIGNAL LOST')+'</div>':roster);
  $('vitals-note').textContent=G.comms?(lang==='tr'?'İletişim sabotajı terminal bağlantısını kesti.':'Comms sabotage has disabled this terminal.'):TXT[lang].lifeOnly;
 }
 function openVitals(){if(G.ph!=='play'||!G.P[myId]?.a||!terminalNear(5,190))return;renderVitals();show('vitals-ui');beep(620,.08,'sine')}
